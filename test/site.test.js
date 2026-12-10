@@ -106,11 +106,19 @@ describe("LICENSE", () => {
   const license = read("LICENSE");
 
   it("is MIT with the exact copyright line", () => {
-    assert.ok(/MIT License/.test(license), "LICENSE should say MIT License");
+    assert.ok(/^MIT License$/m.test(license), "LICENSE should start with MIT License");
+    const exactLine = "Copyright (c) 2026 Asdale Dynamics, LLC";
+    assert.ok(license.includes(exactLine), `LICENSE must contain the exact line: ${exactLine}`);
     assert.ok(
-      /Copyright \(c\) 2026 Asdale Dynamics, LLC/.test(license),
-      "LICENSE copyright line must be exactly: Copyright (c) 2026 Asdale Dynamics, LLC"
+      license.split("\n").some((l) => l.trim() === exactLine),
+      `LICENSE must contain the exact line on its own line: ${exactLine}`
     );
+  });
+});
+
+describe("no .github/workflows", () => {
+  it("has no GitHub Actions workflow files", () => {
+    assert.ok(!existsSync(join(ROOT, ".github", "workflows")), "no .github/workflows directory");
   });
 });
 
