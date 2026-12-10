@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt Setup for AI Coding - AI Coding Guide</title>
+<meta name="description" content="Beginner-friendly prompt templates for AI coding help: explaining code, writing functions, fixing bugs, refactoring, and terminal commands.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a href="#content" class="skip-link">Skip to main content</a>
+
+<header>
+  <h1 class="site-title"><a href="index.html">AI Coding with Free Tools</a></h1>
+  <p class="tagline">Beginner manual for AI-assisted coding without monthly subscriptions &bull; Asdale Dynamics, LLC</p>
+</header>
+
+<nav>
+  <ul class="nav-list">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="ollama.html">Run Ollama Locally</a></li>
+    <li><a href="free-tiers.html">Free AI Coding Tiers</a></li>
+    <li><a href="prompt-setup.html" class="active">Prompt Setup</a></li>
+    <li><a href="tool-list.html">Printable Tool List</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+  <h1>Prompt Setup for AI Coding Help</h1>
+  <p>A good prompt is the difference between an AI that writes useful code and one that invents fake libraries. This guide shows beginner-friendly prompt patterns for AI coding, how to give the AI context about your project, and how to save prompts so you can reuse them.</p>
+  <p>All examples here work with local models like Ollama as well as web-based assistants.</p>
+
+  <h2>The anatomy of a coding prompt</h2>
+  <p>Every coding prompt should answer four questions:</p>
+  <ol>
+    <li><strong>What language or tool?</strong> (Python, JavaScript, HTML, Bash, etc.)</li>
+    <li><strong>What should the code do?</strong> (The specific task)</li>
+    <li><strong>What constraints matter?</strong> (No external libraries, must run offline, beginner-friendly, etc.)</li>
+    <li><strong>What should the output look like?</strong> (A full script, a function, an explanation, or terminal commands)</li>
+  </ol>
+
+  <h3>Bad prompt</h3>
+  <pre><code>Write me some code to track expenses.</code></pre>
+  <p>This is too vague. The AI does not know the language, where the data lives, or what "track" means.</p>
+
+  <h3>Good prompt</h3>
+  <pre><code>Write a Python script that reads a CSV file named expenses.csv with columns date, category, and amount. Print the total amount per category. Use only the Python standard library (no pandas). Add comments explaining each step. Assume the file is in the same folder as the script.</code></pre>
+  <p>This gives the AI language, task, constraints, and output format.</p>
+
+  <h2>Copy-paste prompt templates</h2>
+
+  <h3>Explain code</h3>
+  <pre><code>Explain this code line by line in plain English. Assume I am a beginner. Define any technical terms the first time you use them.
+
+[PASTE YOUR CODE HERE]</code></pre>
+
+  <h3>Write a function</h3>
+  <pre><code>Write a [language] function that [what it does]. Requirements:
+- Use only [standard library / no external packages]
+- Handle errors gracefully (for example, missing files or bad input)
+- Include a short usage example
+- Add comments for each step
+
+Context: [describe your project in one sentence]</code></pre>
+
+  <h3>Fix a bug</h3>
+  <pre><code>This [language] code is supposed to [expected behavior], but instead it [actual behavior] with this error:
+
+[PASTE ERROR MESSAGE]
+
+Here is the code:
+
+[PASTE YOUR CODE HERE]
+
+Suggest a fix and explain what caused the bug.</code></pre>
+
+  <h3>Refactor for readability</h3>
+  <pre><code>Refactor this code to be easier for a beginner to read. Use clear variable names, break long functions into smaller ones, and add comments. Keep the behavior exactly the same.
+
+[PASTE YOUR CODE HERE]</code></pre>
+
+  <h3>Turn a task into terminal commands</h3>
+  <pre><code>I want to [describe goal, e.g., rename all .jpg files to .png in the current folder]. Give me the exact terminal commands for [macOS/Linux/Windows], explain what each command does, and tell me how to undo it if something goes wrong.</code></pre>
+
+  <h2>Give the AI context about your project</h2>
+  <p>Local models do not know your codebase unless you tell them. Before asking for help, paste:</p>
+  <ul>
+    <li>The folder structure (you can copy the output of <code>ls</code> or <code>dir</code>)</li>
+    <li>The contents of the file you are editing</li>
+    <li>Any error messages you are seeing</li>
+    <li>What you have already tried</li>
+  </ul>
+  <p>Example:</p>
+  <pre><code>My project is a small Python budget tracker. Folder structure:
+
+budget_tracker/
+  main.py
+  data/
+    expenses.csv
+
+main.py currently reads expenses.csv and prints totals. I want to add a feature that exports a monthly summary to a new CSV file. Here is main.py:
+
+[PASTE main.py]
+
+Suggest code to add to main.py and show me where to insert it.</code></pre>
+
+  <h2>Working with local models (Ollama)</h2>
+  <p>Local models are smaller than the biggest cloud models, so they need clearer, more specific prompts. Tips:</p>
+  <ul>
+    <li>Be explicit about the language and libraries.</li>
+    <li>Ask for one thing at a time instead of a whole application.</li>
+    <li>If the answer is cut off, ask "continue from where you left off."</li>
+    <li>Ask the model to show its reasoning step by step: "Think through this step by step before writing code."</li>
+  </ul>
+
+  <h2>Saving and reusing prompts</h2>
+  <p>Create a <code>prompts/</code> folder in your projects and save plain-text files with your best prompts:</p>
+  <pre><code>prompts/
+  explain-code.txt
+  write-function.txt
+  fix-bug.txt</code></pre>
+  <p>Open the file, copy the template, paste your code or error, and send it to the AI. This saves retyping and gives consistent results.</p>
+  <h3>Example: prompts/explain-code.txt</h3>
+  <pre><code>Explain this code line by line in plain English for a beginner. Define technical terms the first time you use them. If anything is unclear or potentially unsafe, flag it.
+
+[CODE]</code></pre>
+
+  <h2>Printable cheat sheet</h2>
+  <p>Keep this next to your computer:</p>
+  <table>
+    <thead><tr><th>Situation</th><th>Prompt pattern</th></tr></thead>
+    <tbody>
+      <tr><td>I don't understand code</td><td>"Explain this line by line for a beginner"</td></tr>
+      <tr><td>I need a new feature</td><td>"Write a Python function that..." + constraints</td></tr>
+      <tr><td>I got an error</td><td>Paste error + code + "Suggest a fix"</td></tr>
+      <tr><td>Code is messy</td><td>"Refactor for readability, keep behavior the same"</td></tr>
+      <tr><td>I need terminal steps</td><td>"Give exact commands and how to undo"</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Safety reminders</h2>
+  <ul>
+    <li>Never paste passwords, API keys, or personal data into any AI, local or cloud. Local models keep data on your machine, but it is still a good habit to scrub secrets first.</li>
+    <li>AI-written code can contain bugs or security issues. Always read and test code before running it, especially if it handles files, network access, or money.</li>
+    <li>This guide is education only. It is not professional software engineering advice.</li>
+  </ul>
+
+  <h2>What to read next</h2>
+  <ul>
+    <li><a href="free-tiers.html">Free AI coding tiers and how to combine them</a></li>
+    <li><a href="tool-list.html">Printable tool list</a></li>
+  </ul>
+
+  <hr>
+  <p><small>Written in plain English by Asdale Dynamics, LLC. Credit Asdale Dynamics, LLC.</small></p>
+</main>
+
+<footer>
+  <p>&copy; 2026 Asdale Dynamics, LLC. Education only &mdash; not professional software engineering advice.</p>
+</footer>
+</body>
+</html>

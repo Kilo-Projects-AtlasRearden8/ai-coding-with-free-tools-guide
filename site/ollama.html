@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Run Ollama Locally - AI Coding Guide</title>
+<meta name="description" content="Install Ollama, pull open coding models, run AI locally offline, and connect Ollama to VS Code with the Continue extension.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a href="#content" class="skip-link">Skip to main content</a>
+
+<header>
+  <h1 class="site-title"><a href="index.html">AI Coding with Free Tools</a></h1>
+  <p class="tagline">Beginner manual for AI-assisted coding without monthly subscriptions &bull; Asdale Dynamics, LLC</p>
+</header>
+
+<nav>
+  <ul class="nav-list">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="ollama.html" class="active">Run Ollama Locally</a></li>
+    <li><a href="free-tiers.html">Free AI Coding Tiers</a></li>
+    <li><a href="prompt-setup.html">Prompt Setup</a></li>
+    <li><a href="tool-list.html">Printable Tool List</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+  <h1>Run AI Coding Models Locally with Ollama</h1>
+  <p>If you want AI help writing code without a monthly subscription, Ollama is the best place to start. Ollama lets you download and run open AI models on your own computer. Once a model is downloaded, it works offline. No account, no credit card, and no recurring bill.</p>
+  <p>This guide walks you through installing Ollama, picking a coding model, running it, and connecting it to your editor. It is written for beginners: no command-line experience required.</p>
+
+  <h2>What Ollama is</h2>
+  <p>Ollama is a free, open-source application that runs large language models locally on your Mac, Windows, or Linux machine. Think of it like a personal copy of an AI assistant that lives on your computer instead of on a company's server.</p>
+  <p>When you ask Ollama a question, your computer does the thinking. Your code never leaves your machine, which makes Ollama a good fit for private projects, work code, or anything you do not want to upload to the cloud.</p>
+
+  <h2>Step 1: Install Ollama</h2>
+  <h3>On macOS</h3>
+  <ol>
+    <li>Go to <a href="https://ollama.com/download">https://ollama.com/download</a>.</li>
+    <li>Download the macOS app.</li>
+    <li>Open the downloaded file and drag Ollama into your Applications folder.</li>
+    <li>Open Ollama from your Applications folder.</li>
+    <li>Ollama adds a small icon to your menu bar. When the icon is present, Ollama is running.</li>
+  </ol>
+  <h3>On Windows</h3>
+  <ol>
+    <li>Go to <a href="https://ollama.com/download">https://ollama.com/download</a>.</li>
+    <li>Download the Windows installer.</li>
+    <li>Run the installer and follow the prompts.</li>
+    <li>After installation, Ollama runs in the background. You will see an Ollama icon in your system tray.</li>
+  </ol>
+  <h3>On Linux</h3>
+  <p>Open a terminal and run:</p>
+  <pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre>
+  <p>Then start the Ollama service:</p>
+  <pre><code>systemctl --user start ollama</code></pre>
+  <p>If you want Ollama to start automatically when you log in:</p>
+  <pre><code>systemctl --user enable ollama</code></pre>
+
+  <h2>Step 2: Verify Ollama is running</h2>
+  <p>Open a terminal and run:</p>
+  <pre><code>ollama --version</code></pre>
+  <p>You should see a version number, like <code>ollama version is 0.5.7</code>. If you see "command not found," Ollama may not be installed or your terminal may need to be restarted.</p>
+  <p>Next, confirm the Ollama service is reachable:</p>
+  <pre><code>curl http://localhost:11434/api/tags</code></pre>
+  <p>You should see a JSON response listing available models. If you just installed Ollama, the list will probably be empty.</p>
+
+  <h2>Step 3: Download your first coding model</h2>
+  <p>Ollama works with many models. For coding help, we recommend starting with one of these:</p>
+  <table>
+    <thead><tr><th>Model</th><th>Command</th><th>Best for</th><th>Approximate download</th></tr></thead>
+    <tbody>
+      <tr><td>Qwen2.5-Coder 3B</td><td><code>ollama pull qwen2.5-coder:3b</code></td><td>Beginner coding questions, small scripts</td><td>~1.8 GB</td></tr>
+      <tr><td>Qwen2.5-Coder 7B</td><td><code>ollama pull qwen2.5-coder:7b</code></td><td>Stronger code writing and debugging</td><td>~4.4 GB</td></tr>
+      <tr><td>DeepSeek-Coder 6.7B</td><td><code>ollama pull deepseek-coder:6.7b</code></td><td>General coding help</td><td>~3.8 GB</td></tr>
+      <tr><td>CodeLlama 7B</td><td><code>ollama pull codellama:7b</code></td><td>Reading and explaining existing code</td><td>~3.8 GB</td></tr>
+    </tbody>
+  </table>
+  <p>Pick one and run its pull command. For example:</p>
+  <pre><code>ollama pull qwen2.5-coder:7b</code></pre>
+  <p>The download takes a few minutes depending on your internet speed. Once it finishes, the model stays on your computer. You do not need to download it again.</p>
+
+  <h2>Step 4: Try the model in the terminal</h2>
+  <p>You can chat with your model directly from the terminal:</p>
+  <pre><code>ollama run qwen2.5-coder:7b</code></pre>
+  <p>Type a coding question, like:</p>
+  <pre><code>Write a Python script that reads a CSV file of expenses and prints the total.</code></pre>
+  <p>Press Enter. The model streams its answer to your terminal. Type <code>/bye</code> to exit.</p>
+
+  <h2 id="connect-ollama-to-your-code-editor">Step 5: Connect Ollama to your code editor</h2>
+  <p>Running Ollama in the terminal is useful, but the real productivity gain comes from having AI suggestions inside your editor. The most beginner-friendly setup is VS Code with the Continue extension.</p>
+  <h3>Install VS Code</h3>
+  <p>If you do not already have it, download Visual Studio Code from <a href="https://code.visualstudio.com/">https://code.visualstudio.com/</a>. It is free.</p>
+  <h3>Install the Continue extension</h3>
+  <ol>
+    <li>Open VS Code.</li>
+    <li>Click the Extensions icon on the left sidebar (or press Ctrl+Shift+X / Cmd+Shift+X).</li>
+    <li>Search for "Continue".</li>
+    <li>Click Install on the Continue extension by ContinueDev.</li>
+  </ol>
+  <h3>Configure Continue to use Ollama</h3>
+  <ol>
+    <li>In VS Code, open the Continue sidebar by clicking the Continue icon.</li>
+    <li>Click the settings icon in the Continue panel, or open <code>~/.continue/config.json</code>.</li>
+    <li>Replace the configuration with this minimal setup:</li>
+  </ol>
+  <pre><code>{
+  "models": [
+    {
+      "title": "Ollama Qwen2.5-Coder 7B",
+      "provider": "ollama",
+      "model": "qwen2.5-coder:7b"
+    }
+  ]
+}</code></pre>
+  <ol start="4">
+    <li>Save the file.</li>
+  </ol>
+  <p>Now open any code file, highlight some code, and press Ctrl+L / Cmd+L to open the Continue chat panel. Ask it to explain the code, write a function, or fix a bug. The request goes to Ollama on your computer, and the answer appears inside VS Code.</p>
+  <p>You can also install the Ollama VS Code extension directly from the Extensions marketplace if you prefer a simpler, chat-only experience.</p>
+
+  <h2>Step 6: Use Ollama offline</h2>
+  <p>Once you have pulled a model, disconnect your internet and try:</p>
+  <pre><code>ollama run qwen2.5-coder:7b</code></pre>
+  <p>It still works. Your coding assistant is now fully local.</p>
+
+  <h2>Tips for beginners</h2>
+  <ul>
+    <li>Start with the 3B model if your computer has 8 GB of RAM. Move to 7B if you have 16 GB or more.</li>
+    <li>The first response after starting Ollama may be slow while the model loads into memory. Subsequent answers are faster.</li>
+    <li>Close other heavy applications (web browsers with many tabs, video editors) while running a 7B model to keep your computer responsive.</li>
+    <li>Ollama models are updated regularly. Run <code>ollama pull qwen2.5-coder:7b</code> again to download a newer version.</li>
+  </ul>
+
+  <h2>What to read next</h2>
+  <ul>
+    <li><a href="free-tiers.html">Free AI coding tiers and how to combine them</a></li>
+    <li><a href="prompt-setup.html">Prompt setup for AI coding help</a></li>
+    <li><a href="tool-list.html">Printable tool list</a></li>
+  </ul>
+
+  <hr>
+  <p><small>Written in plain English by Asdale Dynamics, LLC. Credit Asdale Dynamics, LLC.</small></p>
+</main>
+
+<footer>
+  <p>&copy; 2026 Asdale Dynamics, LLC. Education only &mdash; not professional software engineering advice.</p>
+</footer>
+</body>
+</html>

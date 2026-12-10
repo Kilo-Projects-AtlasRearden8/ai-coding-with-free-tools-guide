@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Printable AI Coding Tool List - AI Coding Guide</title>
+<meta name="description"content="Printable one-page list of free AI coding tools: Ollama, VS Code, Continue, GitHub Copilot free tier, Hugging Face Chat, with exact get-started commands.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a href="#content" class="skip-link">Skip to main content</a>
+
+<header>
+  <h1 class="site-title"><a href="index.html">AI Coding with Free Tools</a></h1>
+  <p class="tagline">Beginner manual for AI-assisted coding without monthly subscriptions &bull; Asdale Dynamics, LLC</p>
+</header>
+
+<nav>
+  <ul class="nav-list">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="ollama.html">Run Ollama Locally</a></li>
+    <li><a href="free-tiers.html">Free AI Coding Tiers</a></li>
+    <li><a href="prompt-setup.html">Prompt Setup</a></li>
+    <li><a href="tool-list.html" class="active">Printable Tool List</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+  <h1>Printable AI Coding Tool List</h1>
+  <p>Print this page and keep it by your desk. It lists the free, local-first tools for AI-assisted coding without monthly subscriptions, what each one does, and the exact command to get started.</p>
+
+  <h2>Quick reference</h2>
+  <table>
+    <thead><tr><th>Tool</th><th>What it does</th><th>Cost</th><th>Get started</th></tr></thead>
+    <tbody>
+      <tr><td>Ollama</td><td>Runs AI models locally on your computer</td><td>Free forever</td><td><code>curl -fsSL https://ollama.com/install.sh | sh</code></td></tr>
+      <tr><td>Qwen2.5-Coder 7B</td><td>Strong open coding model for Ollama</td><td>Free forever</td><td><code>ollama pull qwen2.5-coder:7b</code></td></tr>
+      <tr><td>VS Code</td><td>Free code editor</td><td>Free</td><td>https://code.visualstudio.com/</td></tr>
+      <tr><td>Continue</td><td>AI chat and autocomplete inside VS Code</td><td>Free</td><td>VS Code Extensions &rarr; search "Continue"</td></tr>
+      <tr><td>GitHub Copilot</td><td>In-editor AI with a free monthly tier</td><td>Free tier, then paid</td><td>VS Code Extensions &rarr; "GitHub Copilot"</td></tr>
+      <tr><td>Hugging Face Chat</td><td>Free web chat with open models</td><td>Free</td><td>https://huggingface.co/chat</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Step-by-step: your first $0 AI coding setup</h2>
+  <ol>
+    <li>Install Ollama:
+      <ul>
+        <li>macOS/Windows: download from <a href="https://ollama.com/download">https://ollama.com/download</a></li>
+        <li>Linux: <code>curl -fsSL https://ollama.com/install.sh | sh</code></li>
+      </ul>
+    </li>
+    <li>Start Ollama and pull a coding model:
+      <pre><code>ollama pull qwen2.5-coder:7b</code></pre>
+    </li>
+    <li>Test it in the terminal:
+      <pre><code>ollama run qwen2.5-coder:7b</code></pre>
+    </li>
+    <li>Install VS Code from <a href="https://code.visualstudio.com/">https://code.visualstudio.com/</a></li>
+    <li>Install the Continue extension in VS Code and point it at Ollama:
+      <pre><code>{
+  "models": [
+    {
+      "title": "Ollama Qwen2.5-Coder 7B",
+      "provider": "ollama",
+      "model": "qwen2.5-coder:7b"
+    }
+  ]
+}</code></pre>
+    </li>
+    <li>Open a code file, press Ctrl+L / Cmd+L, and ask for help.</li>
+  </ol>
+
+  <div class="card">
+    <h3>Cut this out and keep it</h3>
+    <pre>------------------------------------------------------------
+FREE AI CODING TOOL LIST  (Asdale Dynamics, LLC)
+------------------------------------------------------------
+
+Local-first (always free, works offline):
+  Ollama             https://ollama.com/download
+  Model:             ollama pull qwen2.5-coder:7b
+  Run:               ollama run qwen2.5-coder:7b
+  VS Code            https://code.visualstudio.com/
+  Continue extension (point at Ollama)
+
+Free web options (limits apply, no install):
+  Hugging Face Chat  https://huggingface.co/chat
+  LMSYS Chatbot      https://chat.lmsys.org
+
+Limited free tiers (then paid):
+  GitHub Copilot     VS Code extension, free monthly tier
+  Amazon Q Developer VS Code extension, free monthly tier
+
+------------------------------------------------------------
+Reminders: never paste secrets or API keys. Always read and
+test AI-written code before running it. Education only.
+------------------------------------------------------------</pre>
+  </div>
+
+  <h2>Where to learn more</h2>
+  <ul>
+    <li><a href="ollama.html">Install and run Ollama</a></li>
+    <li><a href="free-tiers.html">Free AI coding tiers</a></li>
+    <li><a href="prompt-setup.html">Prompt setup for AI coding help</a></li>
+  </ul>
+
+  <hr>
+  <p><small>Written in plain English by Asdale Dynamics, LLC. Credit Asdale Dynamics, LLC.</small></p>
+</main>
+
+<footer>
+  <p>&copy; 2026 Asdale Dynamics, LLC. Education only &mdash; not professional software engineering advice.</p>
+</footer>
+</body>
+</html>
